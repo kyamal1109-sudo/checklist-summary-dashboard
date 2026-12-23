@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist Summary Dashboard | Made by Kamal</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#123d70;--blue:#1769aa;--green:#16834a;--red:#c0392b;--gray:#667085}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#172b4d;font:15px/1.45 Arial,sans-serif}
+.wrap{max-width:1120px;margin:18px auto;padding:0 16px}
+.hero{background:white;border-radius:14px;overflow:hidden;box-shadow:0 5px 18px #123d7020}
+.hero-banner{display:block;width:100%;height:auto}
+.panel{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-top:16px;box-shadow:0 3px 12px #172b4d0b}
+.grid,.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+input[type=file]{background:#f8fbff}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e8eef6;color:#183b61}
+button.green{background:var(--green)}
+.note{color:var(--gray);font-size:12px;margin-top:8px}
+.status{margin-top:9px;font-size:13px;color:var(--green);font-weight:700}
+.kpi{padding:14px;border-radius:10px;background:#eaf3ff}
+.kpi small{display:block;color:#345b83}
+.kpi strong{font-size:24px;color:var(--navy)}
+.countCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.countCard{padding:15px;border-radius:11px;text-align:center;border:1px solid}
+.countCard small{display:block;font-weight:700}
+.countCard strong{display:block;font-size:30px;margin-top:4px}
+.countYes{background:#e8f7ee;border-color:#a8dfba;color:var(--green)}
+.countNo{background:#fdecea;border-color:#f2b8b5;color:var(--red)}
+.countNa{background:#eef0f3;border-color:#d4d8de;color:var(--gray)}
+.section{margin-top:20px}
+.section h3{background:#eaf3ff;color:#174c82;padding:10px 12px;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #e2e8f0;padding:8px;text-align:center}
+th{background:#f1f6fc}
+td:first-child,th:first-child{text-align:left}
+select{border:1px solid #cbd5e1;border-radius:6px;padding:5px;background:white}
+.email{background:#f4f8ff;border:1px solid #b9d5f0;border-radius:12px;padding:20px;margin-top:12px}
+.footer{text-align:center;color:#174c82;font-size:12px;font-weight:800;letter-spacing:1px;margin:18px}
+@media(max-width:600px){.wrap{padding:0 9px}.panel{padding:13px}table{font-size:11px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<svg class="hero-banner" viewBox="0 0 1672 205" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e7f5ff"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#174e83"/><stop offset="1" stop-color="#092d56"/></linearGradient>
+</defs>
+<rect width="1672" height="205" rx="24" fill="url(#bg)"/>
+<path d="M0 0H92Q48 27 0 91Z" fill="#ff8500"/>
+<path d="M0 205V139Q28 181 118 205Z" fill="#ff8500"/>
+<path d="M0 194Q190 211 360 194H1510Q1610 194 1672 150V205H0Z" fill="#f58220"/>
+<g transform="translate(54 22)">
+<text x="8" y="72" font-family="Arial" font-size="58" font-weight="900" fill="#087c45">SHADOWFAX</text>
+<text x="438" y="116" text-anchor="end" font-family="Arial" font-size="28" font-style="italic" font-weight="700" fill="#16834a">Think ahead!</text>
+</g>
+<path d="M512 20V180" stroke="#16834a" stroke-width="3"/>
+<rect x="500" y="10" width="735" height="88" rx="44" fill="url(#blue)"/>
+<text x="867" y="70" text-anchor="middle" font-family="Arial" font-size="47" font-weight="900" fill="#fff" textLength="690" lengthAdjust="spacingAndGlyphs">CHECKLIST SUMMARY DASBOARD</text>
+<rect x="612" y="101" width="508" height="54" rx="27" fill="#e6f0fb" stroke="#b7cbe0" stroke-width="2"/>
+<text x="866" y="137" text-anchor="middle" font-family="Arial" font-size="27" font-weight="700" fill="#123d70">Process Excellence | NCR Bilaspur DC</text>
+<g transform="translate(1240 20)">
+<rect x="0" y="45" width="360" height="115" rx="10" fill="#dce7ed" stroke="#64849a" stroke-width="3"/>
+<path d="M0 60L180 5 360 60" fill="#7897aa"/>
+<rect x="25" y="75" width="85" height="65" fill="#a8d6ed"/>
+<rect x="130" y="75" width="85" height="65" fill="#9ecbe4"/>
+<rect x="235" y="75" width="95" height="65" fill="#a8d6ed"/>
+<circle cx="75" cy="175" r="23" fill="#172b3d"/><circle cx="205" cy="175" r="23" fill="#172b3d"/>
+<path d="M75 175L130 130 205 175 75 175" stroke="#f06b16" stroke-width="8" fill="none"/>
+<circle cx="160" cy="55" r="17" fill="#f0a06b"/>
+<path d="M142 52Q148 20 180 32L190 53Z" fill="#172b3d"/>
+</g>
+</svg>
+</header>
+
+<section class="panel">
+<h2>1. Upload Report File</h2>
+<div class="grid">
+<div class="field"><label>Upload CSV / Excel File</label><input id="file" type="file" accept=".csv,.xlsx,.xls"></div>
+<div class="field"><label>Report Date</label><input id="date" placeholder="Date will update from uploaded file"></div>
+<div class="field"><label>DC Name</label><input id="dc" value="NCR Bilaspur DC"></div>
+</div>
+<div class="note">Uploaded file ki date dashboard, email subject, email format aur CSV report mein automatically update hogi. Excel ki sabhi worksheets check hongi.</div>
+<div id="uploadStatus" class="status">Sample report data is loaded. Upload a file to replace it.</div>
+<div class="buttons">
+<button id="loadSample" class="secondary">Load Sample Data</button>
+<button id="clearUpload" class="secondary">Clear File Selection</button>
+<button id="reset" class="secondary">Reset Dashboard</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>2. Compliance Summary</h2>
+<div class="grid">
+<div class="field"><label>Average Compliance</label><input id="average" value="88.82%"></div>
+<div class="field"><label>Score A</label><input id="scoreA" value="78.95%"></div>
+<div class="field"><label>Score B</label><input id="scoreB" value="100.00%"></div>
+<div class="field"><label>Score C</label><input id="scoreC" value="87.50%"></div>
+</div>
+<div class="kpis">
+<div class="kpi"><small>Average Compliance</small><strong id="avgKpi">88.82%</strong></div>
+<div class="kpi"><small>Score A</small><strong id="aKpi">78.95%</strong></div>
+<div class="kpi"><small>Score B</small><strong id="bKpi">100.00%</strong></div>
+<div class="kpi"><small>Score C</small><strong id="cKpi">87.50%</strong></div>
+</div>
+<div class="countCards" id="statusCounts"></div>
+</section>
+
+<section class="panel">
+<h2>3. Checklist Details</h2>
+<div id="tables"></div>
+</section>
+
+<section class="panel">
+<h2>4. Email Generator</h2>
+<div class="field"><label>Email Subject</label><input id="subject" value="Daily DC Checklist Report – NCR Bilaspur DC"></div>
+<div class="field" style="margin-top:12px"><label>Email Introduction</label><textarea id="intro" rows="2">Please find below the daily checklist compliance report for NCR Bilaspur DC.</textarea></div>
+<div id="emailPreview" class="email" style="display:none"></div>
+<div class="buttons">
+<button id="generate">Generate Email Format</button>
+<button id="copy" class="green">Copy Email</button>
+<button id="downloadCsv" class="secondary">Download Current Data as CSV</button>
+</div>
+<div class="note">Copy Email copies the formatted email with status colours where supported by your email app.</div>
+</section>
+<div class="footer">MADE BY KAMAL</div>
+</div>
+
+<script>
+const sample=[
+{name:"Process Checklist",rows:[
+["Forward","Yes","Yes","Yes"],["Sorter","Yes","NA","Yes"],["Reverse","No","NA","NA"],
+["Priority/SDD/NDD","Yes","NA","Yes"],["Volumetric","Yes","NA","Yes"],["Dock","Yes","Yes","Yes"],
+["C2 Client","NA","NA","NA"],["DC-FMRTS","NA","NA","NA"]]},
+{name:"HOTO Checklist",rows:[
+["Fwd Processing","Yes","Yes","Yes"],["Rev Processing","No","NA","NA"],
+["Inbound","No","Yes","No"],["Outbound","Yes","Yes","Yes"],["Volumetric","Yes","NA","Yes"]]},
+{name:"Area Readiness Checklist",rows:[
+["Fwd Manual Processing Layout","Yes","Yes","Yes"],["Rev Manual Processing Layout","Yes","NA","NA"],
+["Sorter Layout","Yes","NA","Yes"],["Dock-IB","No","Yes","No"],["Dock-OB","Yes","Yes","Yes"],
+["DC FMRTS","NA","NA","NA"],["Volumetric Layout","Yes","NA","Yes"],
+["Exception Area","Yes","Yes","Yes"],["Exception Bins clearance","Yes","Yes","Yes"]]}
+];
+
+let sections=structuredClone(sample);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function formatDate(d){
+return String(d.getUTCDate()).padStart(2,"0")+"-"+d.toLocaleString("en",{month:"short",timeZone:"UTC"})+"-"+d.getUTCFullYear();
+}
+
+function normalizeReportDate(value){
+if(value===null||value===undefined||String(value).trim()==="")return "";
+if(value instanceof Date&&!isNaN(value.getTime()))return formatDate(value);
+
+if(typeof value==="number" || /^\d+(\.\d+)?$/.test(String(value).trim())){
+let n=Number(value);
+if(n>20000&&n<80000)return formatDate(new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000));
+return "";
+}
+
+let raw=String(value).trim();
+let m=raw.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/);
+if(m){
+let day=+m[1],month=+m[2],year=+m[3];
+if(year<100)year+=2000;
+let d=new Date(Date.UTC(year,month-1,day));
+if(d.getUTCFullYear()===year&&d.getUTCMonth()===month-1&&d.getUTCDate()===day)return formatDate(d);
+return "";
+}
+m=raw.match(/^(\d{1,2})[-\s]([A-Za-z]{3,9})[-\s](\d{2,4})$/);
+if(m){
+let d=new Date(`${m[2]} ${m[1]}, ${m[3]}`);
+if(!isNaN(d))return formatDate(d);
+}
+m=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+if(m){
+let d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+if(!isNaN(d))return formatDate(d);
+}
+return "";
+}
+
+function isDateLabel(v){
+return /^(date|report date|checklist date|audit date|assessment date|compliance date|created date|reporting date)$/i.test(
+String(v??"").trim().replace(/[:*]/g,"").replace(/\s+/g," ")
+);
+}
+
+function findReportDate(rows){
+/* First priority: date next to a labelled date cell */
+for(let i=0;i<rows.length;i++){
+for(let j=0;j<(rows[i]||[]).length;j++){
+if(isDateLabel(rows[i][j])){
+for(let k=j+1;k<rows[i].length;k++){
+let d=normalizeReportDate(rows[i][k]);if(d)return d;
+}
+if(rows[i+1])for(let cell of rows[i+1]){
+let d=normalizeReportDate(cell);if(d)return d;
+}
+}
+}
+}
+/* Second priority: date written in a report heading or cell */
+for(let row of rows)for(let cell of(row||[])){
+let d=normalizeReportDate(cell);if(d)return d;
+}
+return "";
+}
+
+function findWorkbookDate(wb){
+for(let name of wb.SheetNames){
+let rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:"",raw:true});
+let d=findReportDate(rows);if(d)return d;
+}
+return "";
+}
+
+function updateKpis(){
+$("avgKpi").textContent=$("average").value||"—";
+$("aKpi").textContent=$("scoreA").value||"—";
+$("bKpi").textContent=$("scoreB").value||"—";
+$("cKpi").textContent=$("scoreC").value||"—";
+}
+["average","scoreA","scoreB","scoreC"].forEach(id=>$(id).addEventListener("input",updateKpis));
+
+function getCounts(){
+let c={Yes:0,No:0,NA:0};
+sections.forEach(s=>s.rows.forEach(r=>r.slice(1,4).forEach(v=>{
+let x=String(v).toUpperCase();
+if(x==="YES")c.Yes++;else if(x==="NO")c.No++;else if(x==="NA")c.NA++;
+})));
+return c;
+}
+
+function renderCounts(){
+let c=getCounts();
+$("statusCounts").innerHTML=`
+<div class="countCard countYes"><small>YES</small><strong>${c.Yes}</strong><small>Completed</small></div>
+<div class="countCard countNo"><small>NO</small><strong>${c.No}</strong><small>Not Completed</small></div>
+<div class="countCard countNa"><small>NA</small><strong>${c.NA}</strong><small>Not Applicable</small></div>`;
+}
+
+function renderTables(){
+renderCounts();
+$("tables").innerHTML=sections.map((s,si)=>`
+<div class="section"><h3>${esc(s.name)}</h3><table>
+<thead><tr><th>Checklist</th><th>A</th><th>B</th><th>C</th></tr></thead>
+<tbody>${s.rows.map((r,ri)=>`<tr><td>${esc(r[0])}</td>
+${r.slice(1).map((v,ci)=>`<td><select data-si="${si}" data-ri="${ri}" data-ci="${ci+1}">
+${["Yes","No","NA"].map(x=>`<option ${x===v?"selected":""}>${x}</option>`).join("")}
+</select></td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
+
+$("tables").querySelectorAll("select").forEach(el=>el.addEventListener("change",e=>{
+let t=e.target;
+sections[+t.dataset.si].rows[+t.dataset.ri][+t.dataset.ci]=t.value;
+renderCounts();
+$("emailPreview").style.display="none";
+}));
+}
+
+function parseCSV(text){
+let rows=[],row=[],v="",q=false;
+for(let i=0;i<text.length;i++){
+let c=text[i];
+if(c==='"'&&q&&text[i+1]==='"'){v+='"';i++;}
+else if(c==='"')q=!q;
+else if(c===","&&!q){row.push(v.trim());v="";}
+else if((c==="\n"||c==="\r")&&!q){
+if(c==="\r"&&text[i+1]==="\n")i++;
+row.push(v.trim());if(row.some(x=>x!==""))rows.push(row);
+row=[];v="";
+}else v+=c;
+}
+row.push(v.trim());if(row.some(x=>x!==""))rows.push(row);
+return rows;
+}
+
+function importRows(rows){
+let out=[],current=null;
+for(let raw of rows){
+let r=raw.map(x=>String(x??"").trim());
+if(!r.some(Boolean))continue;
+let first=(r[0]||"").toLowerCase();
+if(first==="checklist"||first==="process checklist"&&String(r[1]).toLowerCase()==="a")continue;
+let vals=[r[0]||"",r[1]||"",r[2]||"",r[3]||""];
+if(!vals[0])continue;
+let name=vals[0].toLowerCase();
+if(/^(average|average %|average percentage|total|grand total|score|score a|score b|score c)$/i.test(name))continue;
+let statuses=["yes","no","na"];
+if(statuses.some(x=>vals.slice(1).some(v=>v.toLowerCase()===x))){
+if(!current){current={name:"Checklist",rows:[]};out.push(current);}
+current.rows.push([vals[0],...vals.slice(1).map(v=>statuses.includes(v.toLowerCase())?({"yes":"Yes","no":"No","na":"NA"}[v.toLowerCase()]):"NA")]);
+}else{
+current={name:vals[0],rows:[]};out.push(current);
+}
+}
+return out.filter(s=>s.rows.length);
+}
+
+$("file").addEventListener("change",async e=>{
+let f=e.target.files[0];if(!f)return;
+try{
+let rows=[],detectedDate="";
+if(f.name.toLowerCase().endsWith(".csv")){
+rows=parseCSV(await f.text());
+detectedDate=findReportDate(rows);
+}else{
+if(!window.XLSX)throw new Error("Excel reader load nahi hua. Internet connection check karein.");
+let wb=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:true});
+detectedDate=findWorkbookDate(wb);
+rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});
+}
+let imported=importRows(rows);
+if(!imported.length)throw new Error("Checklist data nahi mila. Columns Checklist, A, B, C check karein.");
+
+sections=imported;
+renderTables();
+
+/* One date field is used everywhere: dashboard, email and CSV */
+$("date").value=detectedDate;
+$("uploadStatus").textContent=`Successfully imported: ${f.name} · ${imported.reduce((n,s)=>n+s.rows.length,0)} checklist items`+
+(detectedDate?` · Report date updated: ${detectedDate}`:" · File mein date nahi mili. Report Date manually enter karein.");
+$("uploadStatus").style.color=detectedDate?"#16834a":"#c0392b";
+$("emailPreview").style.display="none";
+}catch(err){
+$("uploadStatus").textContent="Upload error: "+err.message;
+$("uploadStatus").style.color="#c0392b";
+}
+});
+
+function emailHTML(){
+let c=getCounts();
+let date=esc($("date").value||"Date not entered");
+let counts=`<table style="width:100%;border-collapse:collapse;margin:12px 0"><tr>
+<td style="background:#e8f7ee;color:#16834a;padding:12px;text-align:center"><b>YES</b><div style="font-size:25px">${c.Yes}</div>Completed</td>
+<td style="background:#fdecea;color:#c0392b;padding:12px;text-align:center"><b>NO</b><div style="font-size:25px">${c.No}</div>Not Completed</td>
+<td style="background:#eef0f3;color:#667085;padding:12px;text-align:center"><b>NA</b><div style="font-size:25px">${c.NA}</div>Not Applicable</td>
+</tr></table>`;
+let groups=sections.map(s=>`<h3 style="background:#dcecff;color:#174c82;padding:9px">${esc(s.name)}</h3>
+<table style="border-collapse:collapse;width:100%;margin-bottom:15px">
+<tr>${["Checklist","A","B","C"].map(x=>`<th style="border:1px solid #ccd8e5;padding:7px">${x}</th>`).join("")}</tr>
+${s.rows.map(r=>`<tr>${r.map((v,i)=>{
+let st=v==="Yes"?"background:#e8f7ee;color:#16834a;font-weight:bold":v==="No"?"background:#fdecea;color:#c0392b;font-weight:bold":v==="NA"?"background:#eef0f3;color:#667085;font-weight:bold":"";
+return `<td style="border:1px solid #ccd8e5;padding:7px;${i?"text-align:center;":""}${st}">${esc(v)}</td>`;
+}).join("")}</tr>`).join("")}</table>`).join("");
+
+return `<div style="font-family:Arial,sans-serif;color:#24364b">
+<h2 style="color:#174c82">Daily DC Checklist Report</h2>
+<p><b>Date:</b> ${date}<br><b>DC:</b> ${esc($("dc").value)}</p>
+<p>${esc($("intro").value)}</p>
+<div style="background:#123d70;color:white;padding:12px;font-size:20px;font-weight:bold">Overall Average Compliance: ${esc($("average").value)}</div>
+<h3 style="color:#174c82">Checklist Status Summary</h3>${counts}
+<h3 style="color:#174c82">Individual Scores</h3>
+<p><b>A:</b> ${esc($("scoreA").value)} &nbsp; <b>B:</b> ${esc($("scoreB").value)} &nbsp; <b>C:</b> ${esc($("scoreC").value)}</p>
+${groups}<p>Regards,<br><b>Kamal</b></p></div>`;
+}
+
+function emailText(){
+let c=getCounts();
+return `${$("subject").value}
+
+Date: ${$("date").value}
+DC: ${$("dc").value}
+
+${$("intro").value}
+
+Overall Average Compliance: ${$("average").value}
+YES: ${c.Yes} | NO: ${c.No} | NA: ${c.NA}
+Individual Scores:
+A: ${$("scoreA").value}
+B: ${$("scoreB").value}
+C: ${$("scoreC").value}
+
+${sections.map(s=>s.name+"\nChecklist | A | B | C\n"+s.rows.map(r=>r.join(" | ")).join("\n")).join("\n\n")}
+
+Regards,
+Kamal`;
+}
+
+function updateEmailSubject(){
+let d=$("date").value;
+let dc=$("dc").value;
+$("subject").value=`Daily DC Checklist Report – ${dc}${d?" – "+d:""}`;
+}
+$("date").addEventListener("input",()=>{$("emailPreview").style.display="none";updateEmailSubject();});
+$("dc").addEventListener("input",updateEmailSubject);
+
+$("generate").onclick=()=>{
+$("emailPreview").innerHTML=emailHTML();
+$("emailPreview").style.display="block";
+$("emailPreview").scrollIntoView({behavior:"smooth",block:"start"});
+};
+
+$("copy").onclick=async()=>{
+try{
+let html=emailHTML();
+if(navigator.clipboard&&window.ClipboardItem){
+await navigator.clipboard.write([new ClipboardItem({
+"text/html":new Blob([html],{type:"text/html"}),
+"text/plain":new Blob([emailText()],{type:"text/plain"})
+})]);
+}else await navigator.clipboard.writeText(emailText());
+$("copy").textContent="Copied!";
+setTimeout(()=>$("copy").textContent="Copy Email",1800);
+}catch(e){alert("Copy nahi hua. Email preview ko manually copy karein.");}
+};
+
+$("downloadCsv").onclick=()=>{
+let lines=[["Report Date",$("date").value],["DC Name",$("dc").value],["Average Compliance",$("average").value],
+["Score A",$("scoreA").value],["Score B",$("scoreB").value],["Score C",$("scoreC").value],[]];
+sections.forEach(s=>{lines.push([s.name]);lines.push(["Checklist","A","B","C"],...s.rows);});
+let csv=lines.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+let a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+a.download="DC_Checklist_Report_"+($("date").value||"No-Date")+".csv";
+a.click();URL.revokeObjectURL(a.href);
+};
+
+function loadSample(){
+sections=structuredClone(sample);renderTables();
+$("date").value="21-Nov-2026";$("dc").value="NCR Bilaspur DC";
+$("average").value="88.82%";$("scoreA").value="78.95%";
+$("scoreB").value="100.00%";$("scoreC").value="87.50%";
+updateKpis();updateEmailSubject();
+$("uploadStatus").textContent="Sample report data is loaded.";
+$("uploadStatus").style.color="#16834a";
+$("emailPreview").style.display="none";
+}
+$("loadSample").onclick=loadSample;
+$("clearUpload").onclick=()=>{
+$("file").value="";
+$("uploadStatus").textContent="File selection cleared. Current data is unchanged.";
+};
+$("reset").onclick=()=>{
+loadSample();$("file").value="";
+$("intro").value="Please find below the daily checklist compliance report for NCR Bilaspur DC.";
+$("emailPreview").style.display="none";
+};
+
+renderTables();
+updateKpis();
+updateEmailSubject();
+</script>
+</body>
+</html>
